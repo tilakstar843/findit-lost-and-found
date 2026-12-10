@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --shadow-soft: 0 1px 2px oklch(0.25 0.08 262 / 0.04), 0 4px 16px oklch(0.25 0.08 262 / 0.06);
+  --shadow-lift: 0 2px 4px oklch(0.25 0.08 262 / 0.06), 0 12px 32px oklch(0.25 0.08 262 / 0.1);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.975 0.012 250);
+  --foreground: oklch(0.22 0.06 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.06 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.06 264);
+  --primary: oklch(0.3 0.11 264);
+  --primary-foreground: oklch(0.99 0.005 250);
+  --secondary: oklch(0.945 0.025 255);
+  --secondary-foreground: oklch(0.3 0.11 264);
+  --muted: oklch(0.955 0.015 255);
+  --muted-foreground: oklch(0.5 0.04 262);
+  --accent: oklch(0.55 0.2 295);
+  --accent-foreground: oklch(0.99 0.005 295);
+  --highlight: oklch(0.72 0.13 210);
+  --highlight-foreground: oklch(0.22 0.06 264);
+  --success: oklch(0.6 0.14 160);
+  --warning: oklch(0.75 0.15 75);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.91 0.02 255);
+  --input: oklch(0.89 0.022 255);
+  --ring: oklch(0.55 0.2 295);
+  --sidebar: oklch(0.25 0.1 264);
+  --sidebar-foreground: oklch(0.95 0.015 255);
+  --radius: 0.875rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.17 0.03 264);
+  --foreground: oklch(0.95 0.012 255);
+  --card: oklch(0.215 0.04 264);
+  --card-foreground: oklch(0.95 0.012 255);
+  --popover: oklch(0.215 0.04 264);
+  --popover-foreground: oklch(0.95 0.012 255);
+  --primary: oklch(0.78 0.09 250);
+  --primary-foreground: oklch(0.2 0.06 264);
+  --secondary: oklch(0.27 0.045 264);
+  --secondary-foreground: oklch(0.92 0.02 255);
+  --muted: oklch(0.25 0.035 264);
+  --muted-foreground: oklch(0.7 0.03 258);
+  --accent: oklch(0.7 0.16 295);
+  --accent-foreground: oklch(0.17 0.03 264);
+  --highlight: oklch(0.78 0.12 210);
+  --highlight-foreground: oklch(0.17 0.03 264);
+  --success: oklch(0.72 0.14 160);
+  --warning: oklch(0.8 0.14 75);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.3 0.04 264);
+  --input: oklch(0.33 0.045 264);
+  --ring: oklch(0.7 0.16 295);
+  --sidebar: oklch(0.14 0.035 264);
+  --sidebar-foreground: oklch(0.92 0.015 255);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+}
